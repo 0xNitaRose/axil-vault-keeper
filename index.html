@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AXIL Vault Keeper — #Pocketearn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#160b2e;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;overflow-x:hidden}
+h1{font-size:clamp(22px,5vw,40px);color:#ffd23f;text-shadow:3px 3px 0 #7a2d00,0 0 18px #ff8c00;padding:10px 4px 2px;letter-spacing:1px}
+.sub{color:#7ff3e2;font-weight:bold;font-size:clamp(11px,2.6vw,15px);padding-bottom:6px}
+#wrap{position:relative;width:min(960px,100vw);margin:0 auto}
+canvas{width:100%;display:block;border:3px solid #ffd23f;border-radius:10px;background:#2a1450;touch-action:manipulation}
+#hud{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 4px;font-weight:bold;font-size:clamp(11px,2.8vw,15px)}
+.pill{background:#24104d;border:2px solid #7ff3e2;border-radius:20px;padding:4px 12px}
+.pill.warn{border-color:#ff4757;color:#ff8b96;animation:blink .5s infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.45}}
+#shop{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px}
+button{background:linear-gradient(#ffe259,#ffa751);border:3px solid #7a2d00;border-radius:12px;padding:8px 10px;font-weight:bold;font-size:clamp(11px,2.8vw,14px);cursor:pointer;color:#3a1c00}
+button.sel{outline:4px solid #7ff3e2}button:disabled{opacity:.45}
+button.red{background:linear-gradient(#ff8b96,#ff4757);color:#fff;border-color:#7a0010}
+#msg{min-height:22px;color:#ffe9a8;font-weight:bold;padding:4px;font-size:clamp(12px,3vw,16px)}
+a.credit{color:#7ff3e2;font-weight:bold;text-decoration:none;display:inline-block;padding:8px}
+.lang button{padding:4px 12px}
+</style></head><body>
+<h1>🏦 AXIL VAULT KEEPER</h1>
+<div class="sub" id="tagline">Jaga Vault RWA-mu • APY 8–15% • #Pocketearn 🎄</div>
+<div class="lang"><button onclick="setLang('id')">🇮🇩 ID</button> <button onclick="setLang('en')">🇬🇧 EN</button></div>
+<div id="hud"></div>
+<div id="wrap"><canvas id="cv" width="960" height="540"></canvas></div>
+<div id="msg"></div>
+<div id="shop"></div>
+<div style="padding:6px"><button class="red" id="t0btn" onclick="t0()">⚡ T+0 REDEEM</button>
+<button id="startbtn" onclick="startGame()">▶ MULAI</button></div>
+<a class="credit" href="https://x.com/0xNitaRose" target="_blank" rel="noopener" id="credit">Dibuat oleh @0xNitaRose</a>
+<script>
+"use strict";
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=960,H=540;
+let lang=localStorage.getItem('avk-lang')||'id';
+const T={id:{tag:'Jaga Vault RWA-mu • APY 8–15% • #Pocketearn 🎄',start:'▶ MULAI',again:'↻ MAIN LAGI',credit:'Dibuat oleh @0xNitaRose',
+yield:'Yield',wave:'Gelombang',coll:'Kolateral',apy:'APY',score:'Skor',best:'Terbaik',vault:'Vault',
+place:'Pilih menara lalu ketuk petak kosong!',need:'Yield kurang!',boss:'⚠️ BOSS WAVE: LIQUIDATION KING!',
+over:'VAULT JEBOL! Kolateral habis.',win:'Gelombang selesai! +bonus yield',t0:'T+0! Semua musuh membeku & yield cair!',
+towers:['Kurator Risiko','Perisai Kolateral','Meriam Yield','Pompa Likuiditas'],up:'Upgrade APY',
+how:'Musuh risiko berjalan ke vault (kiri). Bangun menara di petak, jaga kolateral di atas 120%!'},
+en:{tag:'Guard Your RWA Vault • APY 8–15% • #Pocketearn 🎄',start:'▶ START',again:'↻ PLAY AGAIN',credit:'Made by @0xNitaRose',
+yield:'Yield',wave:'Wave',coll:'Collateral',apy:'APY',score:'Score',best:'Best',vault:'Vault',
+place:'Pick a tower, tap an empty slot!',need:'Not enough yield!',boss:'⚠️ BOSS WAVE: LIQUIDATION KING!',
+over:'VAULT BREACHED! Collateral gone.',win:'Wave cleared! +yield bonus',t0:'T+0! Enemies frozen, yield redeemed!',
+towers:['Risk Curator','Collateral Shield','Yield Cannon','Liquidity Pump'],up:'Upgrade APY',
+how:'Risk monsters march to your vault (left). Build towers, keep collateral above 120%!'}};
+const img={};let loaded=0;
+['hero.png','boss.png','bg.jpg'].forEach(n=>{const i=new Image();i.onload=()=>loaded++;i.src='assets/'+n;img[n]=i;});
+const COLS=6,ROWS=4,GX=300,GY=90,CW=104,CH=104;
+const TOWERS=[
+ {icon:'🦝',cost:50,dmg:14,rate:34,range:210,color:'#7ff3e2'},
+ {icon:'🛡️',cost:70,dmg:6,rate:50,range:170,color:'#6ab8ff',slow:0.45},
+ {icon:'💰',cost:110,dmg:34,rate:70,range:250,color:'#ffd23f'},
+ {icon:'💧',cost:80,dmg:9,rate:26,range:190,color:'#4dd0e1',splash:70}];
+const ETYPES=[
+ {icon:'📉',name:'Volatility',hp:60,sp:0.55,dmg:4,rew:12,r:26},
+ {icon:'🔥',name:'Liquidation',hp:110,sp:0.42,dmg:8,rew:20,r:30},
+ {icon:'💀',name:'Bad Debt',hp:200,sp:0.3,dmg:14,rew:34,r:34},
+ {icon:'🐻',name:'Bear Market',hp:340,sp:0.24,dmg:20,rew:55,r:40}];
+let S=null,sel=0,frame=0;
+function newState(){return{yield:160,wave:0,coll:150,apy:8,score:0,towers:{},enemies:[],shots:[],parts:[],
+spawnLeft:0,spawnT:0,between:true,bt:150,over:false,freeze:0,t0cd:0,shake:0,boss:false};}
+S=newState();
+let best=+localStorage.getItem('avk-best')||0;
+function setLang(l){lang=l;localStorage.setItem('avk-lang',l);renderUI();}
+function msg(m){document.getElementById('msg').textContent=m;}
+function startGame(){S=newState();msg(T[lang].how);renderUI();}
+function cellXY(c,r){return{x:GX+c*CW+CW/2,y:GY+r*CH+CH/2};}
+function startWave(){S.wave++;S.between=false;S.boss=(S.wave%5===0);
+ S.spawnLeft=S.boss?1:6+S.wave*3;S.spawnT=0;
+ if(S.boss)msg(T[lang].boss);}
+function spawn(){const w=S.wave;let e;
+ if(S.boss){e={boss:true,icon:'👑',hp:2600+w*500,maxhp:2600+w*500,sp:0.16,dmg:60,rew:400,r:95,
+   x:W+110,y:H/2+40,slow:1};}
+ else{const t=ETYPES[Math.min(ETYPES.length-1,Math.floor(Math.random()*Math.min(4,1+w/2)))];
+  const hpMul=1+(w-1)*0.28;
+  e={icon:t.icon,name:t.name,hp:t.hp*hpMul,maxhp:t.hp*hpMul,sp:t.sp*(0.9+Math.random()*0.3),
+   dmg:t.dmg,rew:t.rew,r:t.r,x:W+40,y:GY+Math.floor(Math.random()*ROWS)*CH+CH/2,slow:1};}
+ S.enemies.push(e);}
+function burst(x,y,c,n){for(let i=0;i<(n||14);i++)S.parts.push({x,y,vx:(Math.random()-0.5)*7,
+ vy:(Math.random()-0.5)*7,life:34,c});}
+function t0(){if(S.over||S.t0cd>0)return;S.freeze=240;S.t0cd=1800;S.yield+=60;
+ msg(T[lang].t0);burst(150,H/2,'#7ff3e2',40);renderUI();}
+function upgradeAPY(){const cost=90+S.apy*8;if(S.apy>=15||S.yield<cost){msg(T[lang].need);return;}
+ S.yield-=cost;S.apy=Math.min(15,S.apy+1);msg('APY '+S.apy+'% 📈');renderUI();}
+cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect();
+ const x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height;
+ const c=Math.floor((x-GX)/CW),row=Math.floor((y-GY)/CH);
+ if(c<0||c>=COLS||row<0||row>=ROWS||S.over)return;
+ const k=c+','+row;
+ if(S.towers[k]){const tw=S.towers[k],cost=40*tw.lv;
+   if(S.yield>=cost&&tw.lv<4){S.yield-=cost;tw.lv++;msg('⬆️ Lv'+tw.lv);}else msg(T[lang].need);
+   renderUI();return;}
+ const t=TOWERS[sel];
+ if(S.yield<t.cost){msg(T[lang].need);return;}
+ S.yield-=t.cost;S.towers[k]={type:sel,lv:1,cd:0,...cellXY(c,row)};
+ burst(S.towers[k].x,S.towers[k].y,t.color,16);renderUI();});
+function step(){frame++;
+ if(S.over)return;
+ if(S.t0cd>0)S.t0cd--;
+ if(S.between){if(--S.bt<=0)startWave();}
+ else if(S.spawnLeft>0){if(--S.spawnT<=0){spawn();S.spawnLeft--;S.spawnT=S.boss?999:Math.max(34,86-S.wave*5);}}
+ else if(S.enemies.length===0){S.between=true;S.bt=210;const bonus=40+S.wave*10+S.apy*3;
+   S.yield+=bonus;S.score+=S.wave*100;msg(T[lang].win+' +'+bonus);renderUI();}
+ if(frame%60===0){S.yield+=Math.round(S.apy/2);if(frame%180===0)renderUI();}
+ const frozen=S.freeze>0;if(frozen)S.freeze--;
+ for(const e of S.enemies){if(!frozen)e.x-=e.sp*e.slow;e.slow=Math.min(1,e.slow+0.004);}
+ for(const k in S.towers){const tw=S.towers[k],t=TOWERS[tw.type];
+  if(--tw.cd>0)continue;
+  let target=null,bd=1e9;
+  for(const e of S.enemies){const d=Math.hypot(e.x-tw.x,e.y-tw.y);
+   if(d<t.range+e.r&&e.x<bd){bd=e.x;target=e;}}
+  if(target){tw.cd=t.rate;S.shots.push({x:tw.x,y:tw.y-18,target,
+    dmg:t.dmg*(1+(tw.lv-1)*0.7),color:t.color,slow:t.slow||0,splash:t.splash||0});}}
+ for(const s of S.shots){const e=s.target;
+  if(e.hp<=0){s.dead=true;continue;}
+  const dx=e.x-s.x,dy=(e.y-10)-s.y,d=Math.hypot(dx,dy)||1;
+  s.x+=dx/d*11;s.y+=dy/d*11;
+  if(d<e.r+8){s.dead=true;
+   const hits=s.splash?S.enemies.filter(o=>Math.hypot(o.x-e.x,o.y-e.y)<s.splash):[e];
+   for(const h of hits){h.hp-=s.dmg;if(s.slow)h.slow=Math.min(h.slow,s.slow);
+     burst(h.x,h.y-10,s.color,5);}}}
+ S.shots=S.shots.filter(s=>!s.dead);
+ for(const e of S.enemies){
+  if(e.hp<=0&&!e.counted){e.counted=true;S.yield+=e.rew;S.score+=e.rew*10;
+    S.coll=Math.min(220,S.coll+(e.boss?25:1.5));burst(e.x,e.y,'#ffd23f',e.boss?70:20);
+    if(e.boss)S.shake=16;renderUI();}
+  if(e.x<205&&e.hp>0&&!e.counted){e.counted=true;e.hp=0;S.coll-=e.dmg;S.shake=12;
+    burst(190,e.y,'#ff4757',26);renderUI();}}
+ S.enemies=S.enemies.filter(e=>e.hp>0);
+ for(const p of S.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=0.15;p.life--;}
+ S.parts=S.parts.filter(p=>p.life>0);
+ if(S.shake>0)S.shake--;
+ if(S.coll<=100){S.over=true;S.coll=Math.max(0,S.coll);
+   if(S.score>best){best=S.score;localStorage.setItem('avk-best',best);}
+   msg(T[lang].over+' '+T[lang].score+': '+S.score);renderUI();}}
+function draw(){ctx.save();
+ if(S.shake)ctx.translate((Math.random()-0.5)*S.shake,(Math.random()-0.5)*S.shake);
+ if(img['bg.jpg'].complete&&img['bg.jpg'].naturalWidth)
+  ctx.drawImage(img['bg.jpg'],0,0,W,H);
+ else{const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3b1d6e');
+  g.addColorStop(1,'#ff7b3f');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+ ctx.fillStyle='rgba(20,5,45,0.35)';ctx.fillRect(0,0,W,H);
+ // vault
+ ctx.fillStyle='rgba(24,8,54,0.88)';rr(18,86,172,392,16);ctx.fill();
+ ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;rr(18,86,172,392,16);ctx.stroke();
+ ctx.fillStyle='#ffd23f';ctx.font='bold 21px Arial';ctx.textAlign='center';
+ ctx.fillText('AXIL POT',104,116);
+ ctx.font='bold 13px Arial';ctx.fillStyle='#7ff3e2';
+ ctx.fillText('rcPC • pAlpha',104,136);
+ if(img['hero.png'].complete&&img['hero.png'].naturalWidth)
+  ctx.drawImage(img['hero.png'],24,150+Math.sin(frame*0.06)*5,160,145);
+ ctx.font='30px Arial';ctx.fillText('🏦',104,340);
+ const ratio=Math.max(0,Math.min(1,(S.coll-100)/120));
+ ctx.fillStyle='#3a1c5e';ctx.fillRect(34,362,140,18);
+ ctx.fillStyle=S.coll<120?'#ff4757':'#2ee66b';ctx.fillRect(34,362,140*ratio,18);
+ ctx.fillStyle='#fff';ctx.font='bold 15px Arial';
+ ctx.fillText(Math.round(S.coll)+'%',104,404);
+ ctx.fillStyle='#ffe9a8';ctx.font='bold 12px Arial';
+ ctx.fillText('$100M+ AUM',104,430);ctx.fillText('T+0 LIQUIDITY',104,450);
+ // grid
+ for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++){
+  const x=GX+c*CW,y=GY+r*CH;
+  ctx.fillStyle='rgba(255,255,255,0.07)';rr(x+3,y+3,CW-6,CH-6,10);ctx.fill();
+  ctx.strokeStyle='rgba(127,243,226,0.35)';ctx.lineWidth=2;rr(x+3,y+3,CW-6,CH-6,10);ctx.stroke();}
+ for(const k in S.towers){const tw=S.towers[k],t=TOWERS[tw.type];
+  ctx.fillStyle='rgba(24,8,54,0.85)';ctx.beginPath();
+  ctx.arc(tw.x,tw.y,38,0,7);ctx.fill();
+  ctx.strokeStyle=t.color;ctx.lineWidth=4;ctx.stroke();
+  ctx.font='42px Arial';ctx.fillText(t.icon,tw.x,tw.y+6);
+  ctx.fillStyle='#ffd23f';ctx.font='bold 15px Arial';
+  ctx.fillText('★'.repeat(tw.lv),tw.x,tw.y+34);}
+ for(const e of S.enemies){
+  if(e.boss&&img['boss.png'].complete&&img['boss.png'].naturalWidth){
+   const bh=330,bw=bh*img['boss.png'].naturalWidth/img['boss.png'].naturalHeight;
+   ctx.drawImage(img['boss.png'],e.x-bw/2,e.y-bh/2+Math.sin(frame*0.08)*6,bw,bh);
+   ctx.fillStyle='#fff';ctx.font='bold 17px Arial';
+   ctx.fillText('/// LIQUIDATION KING',e.x,58);}
+  else{ctx.font=(e.r*1.7)+'px Arial';ctx.fillText(e.icon,e.x,e.y+14);
+   ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(e.x-28,e.y-e.r-16,56,8);
+   ctx.fillStyle='#2ee66b';ctx.fillRect(e.x-28,e.y-e.r-16,56*Math.max(0,e.hp/e.maxhp),8);}}
+ if(S.enemies.some(e=>e.boss)){const b=S.enemies.find(e=>e.boss);
+  ctx.fillStyle='rgba(0,0,0,0.6)';ctx.fillRect(280,18,640,16);
+  ctx.fillStyle='#ff4757';ctx.fillRect(280,18,640*Math.max(0,b.hp/b.maxhp),16);}
+ for(const s of S.shots){ctx.fillStyle=s.color;ctx.beginPath();
+  ctx.arc(s.x,s.y,7,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,3,0,7);ctx.fill();}
+ for(const p of S.parts){ctx.globalAlpha=Math.max(0,p.life/34);
+  ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,6,6);}
+ ctx.globalAlpha=1;
+ if(S.freeze>0){ctx.fillStyle='rgba(127,243,226,0.18)';ctx.fillRect(0,0,W,H);
+  ctx.font='bold 34px Arial';ctx.fillStyle='#7ff3e2';ctx.fillText('❄️ T+0 FREEZE ❄️',W/2,64);}
+ if(S.between&&!S.over){ctx.font='bold 30px Arial';ctx.fillStyle='#ffd23f';
+  ctx.fillText(T[lang].wave+' '+(S.wave+1)+' …',W/2+90,64);}
+ if(S.over){ctx.fillStyle='rgba(10,0,30,0.72)';ctx.fillRect(0,0,W,H);
+  ctx.font='bold 46px Arial';ctx.fillStyle='#ff4757';ctx.fillText('💥 '+T[lang].over,W/2,H/2-20);
+  ctx.font='bold 28px Arial';ctx.fillStyle='#ffd23f';
+  ctx.fillText(T[lang].score+': '+S.score+' • '+T[lang].best+': '+best,W/2,H/2+34);}
+ ctx.restore();}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function renderUI(){const t=T[lang];
+ document.getElementById('tagline').textContent=t.tag;
+ document.getElementById('credit').textContent=t.credit;
+ document.getElementById('startbtn').textContent=S.over?t.again:t.start;
+ document.getElementById('t0btn').disabled=S.t0cd>0;
+ document.getElementById('hud').innerHTML=
+  '<span class="pill">💰 '+t.yield+': '+Math.floor(S.yield)+'</span>'+
+  '<span class="pill">🌊 '+t.wave+': '+S.wave+'</span>'+
+  '<span class="pill'+(S.coll<120?' warn':'')+'">🛡️ '+t.coll+': '+Math.round(S.coll)+'%</span>'+
+  '<span class="pill">📈 '+t.apy+': '+S.apy+'%</span>'+
+  '<span class="pill">🏆 '+t.score+': '+S.score+' ('+t.best+' '+best+')</span>';
+ document.getElementById('shop').innerHTML=TOWERS.map((tw,i)=>
+  '<button class="'+(sel===i?'sel':'')+'" onclick="sel='+i+';renderUI()">'+
+  tw.icon+' '+t.towers[i]+' • '+tw.cost+'</button>').join('')+
+  '<button onclick="upgradeAPY()">📈 '+t.up+' • '+(90+S.apy*8)+'</button>';}
+msg(T[lang].how);renderUI();
+setInterval(()=>{step();draw();},1000/60);
+</script></body></html>
