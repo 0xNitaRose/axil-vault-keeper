@@ -18,12 +18,58 @@ button.red{background:linear-gradient(#ff8b96,#ff4757);color:#fff;border-color:#
 #msg{min-height:22px;color:#ffe9a8;font-weight:bold;padding:4px;font-size:clamp(12px,3vw,16px)}
 a.credit{color:#7ff3e2;font-weight:bold;text-decoration:none;display:inline-block;padding:8px}
 .lang button{padding:4px 12px}
+
+.axilmenu{font-family:system-ui,Arial,sans-serif;text-align:left;width:min(880px,96%)}
+.axilnav{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(255,210,31,.5);padding:6px 2px 10px}
+.axillogo{font-family:'Arial Black',system-ui;font-size:26px;letter-spacing:3px;color:#ffd21f}.axillogo span{color:#2ee6c8}
+.axilnav .links{font-size:13px;color:#ffe9a8;display:flex;gap:16px;font-weight:700}
+.axilhero{padding:16px 2px 6px}
+.axilhero h2{font-family:system-ui,Arial;font-size:clamp(26px,5.2vw,46px);line-height:1.08;color:#fff;text-shadow:2px 2px 0 #7a2d00;letter-spacing:-.5px}
+.axilhero h2 em{color:#2ee6c8;font-style:normal}
+.axilsub{color:#ffe9a8;font-size:clamp(13px,2.4vw,16px);line-height:1.55;max-width:640px;margin-top:8px}
+.axilsub b{color:#ffd21f}
+.axilstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.axilstat{background:rgba(58,28,46,.85);border:2px solid #ffd21f;border-radius:12px;padding:12px}
+.axilstat small{display:block;color:#ffe9a8;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.axilstat strong{display:block;color:#2ee6c8;font-size:clamp(18px,3.6vw,28px);margin-top:4px}
+.axilsec{color:#ffd21f;letter-spacing:4px;font-size:12px;font-weight:900;margin-top:8px}
+.axilh3{font-family:system-ui;font-size:clamp(20px,4vw,30px);color:#fff;margin:4px 0 10px}
+.axilcard{background:rgba(22,11,18,.88);border:2px solid #2ee6c8;border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.axilcard .nm{font-family:'Arial Black',system-ui;color:#ffd21f;font-size:20px;width:100%}
+.axilcard div small{display:block;color:#ffe9a8;font-size:11px}.axilcard div strong{color:#fff;font-size:16px}
+.axilbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.axilbtns button,.axilbtns a{font-family:system-ui;font-weight:900;font-size:16px;border-radius:999px;padding:13px 28px;cursor:pointer;text-decoration:none}
+.axilprimary{background:#ffd21f;color:#160b12;border:2px solid #ffd21f}
+.axilghost{background:transparent;color:#2ee6c8;border:2px solid #2ee6c8}
+.axilhow{color:#ffe9a8;font-size:13px;line-height:1.5;margin-top:12px}
+@media(max-width:560px){.axilstats{grid-template-columns:1fr}.axilnav .links{display:none}}
+
+#menuOverlay{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-start;justify-content:center;background:rgba(22,11,46,.92);border-radius:10px;padding:14px;overflow:auto}
 </style></head><body>
 <h1>🏦 AXIL VAULT KEEPER</h1>
 <div class="sub" id="tagline">Jaga Vault RWA-mu • APY 8–15% • #Pocketearn 🎄</div>
 <div class="lang"><button onclick="setLang('id')">🇮🇩 ID</button> <button onclick="setLang('en')">🇬🇧 EN</button></div>
 <div id="hud"></div>
-<div id="wrap"><canvas id="cv" width="960" height="540"></canvas></div>
+<div id="wrap"><canvas id="cv" width="960" height="540"></canvas><div id="menuOverlay">
+<div class="axilmenu">
+ <div class="axilnav"><div class="axillogo">AXIL<span>.</span></div><div class="links"><span>Vaults</span><span>Use Cases</span><span>About</span></div></div>
+ <div class="axilhero"><h2 data-m="headline">Curating the Future of <em>On-Chain Growth</em></h2>
+ <p class="axilsub" data-m="sub"></p></div>
+ <div class="axilstats">
+  <div class="axilstat"><small data-m="aumL"></small><strong>$100.25M</strong></div>
+  <div class="axilstat"><small data-m="apyL"></small><strong>8%–15%</strong></div>
+  <div class="axilstat"><small data-m="collL"></small><strong>120%+</strong></div>
+ </div>
+ <div class="axilsec">AXIL VAULTS</div><div class="axilh3" data-m="rwa"></div>
+ <div class="axilcard"><div class="nm">🏦 Axil Pot</div>
+  <div><small>APY</small><strong>Min 8.00%</strong></div>
+  <div><small data-m="liqL"></small><strong>T0 Instant Liquidity</strong></div>
+  <div><small data-m="avgL"></small><strong>8.5%–9.5%</strong></div>
+  <div><small>TVL</small><strong>13.4M</strong></div>
+  <div><small>30D APY</small><strong>8.96%</strong></div>
+ </div>
+ <p class="axilhow" data-m="how"></p>
+<div class="axilbtns"><button id="menuStart" class="axilprimary" onclick="startGame()"></button><a id="discoverBtn" class="axilghost" href="https://www.axil.pro/" target="_blank" rel="noopener">Discover Vaults</a></div></div></div></div>
 <div id="msg"></div>
 <div id="shop"></div>
 <div style="padding:6px"><button class="red" id="t0btn" onclick="t0()">⚡ T+0 REDEEM</button>
@@ -63,9 +109,14 @@ function newState(){return{yield:160,wave:0,coll:150,apy:8,score:0,towers:{},ene
 spawnLeft:0,spawnT:0,between:true,bt:150,over:false,freeze:0,t0cd:0,shake:0,boss:false};}
 S=newState();
 let best=+localStorage.getItem('avk-best')||0;
-function setLang(l){lang=l;localStorage.setItem('avk-lang',l);renderUI();}
+
+const MENU_T={id:{headline:'Mengkurasi Masa Depan <em>Pertumbuhan On-Chain</em>',sub:'AXIL adalah <b>kurator risiko DeFi</b> pelopor, menggabungkan manajemen risiko yang kokoh, strategi pertumbuhan terstruktur, dan transparansi untuk <b>solusi kelas institusi demi pertumbuhan RWA yang lebih aman dan cerdas</b>.',aumL:'Assets Under Management',apyL:'Historical APY',collL:'Asset Overcollateralization Ratio',rwa:'RWA Yield Vaults',liqL:'Likuiditas',avgL:'Average APY',explore:'▶ Explore Use Cases — Main',discover:'Discover Vaults',how:'🎮 Cara main: monster risiko berjalan menuju vault Axil Pot. Bangun menara kurator di petak, jaga kolateral di atas 120%, naikkan APY 8–15%, gunakan T+0 Redeem saat darurat!'},
+en:{headline:'Curating the Future of <em>On-Chain Growth</em>',sub:'AXIL is a <b>pioneering DeFi risk curator</b>, combining robust risk management, structured growth strategies, and transparency to <b>deliver institutional-grade solutions for safer, smarter RWA growth</b>.',aumL:'Assets Under Management',apyL:'Historical APY',collL:'Asset Overcollateralization Ratio',rwa:'RWA Yield Vaults',liqL:'Liquidity',avgL:'Average APY',explore:'▶ Explore Use Cases — Play',discover:'Discover Vaults',how:'🎮 How to play: risk monsters march on the Axil Pot vault. Build curator towers, keep collateral above 120%, grow APY 8–15%, use T+0 Redeem in emergencies!'}};
+function menuLang(){let m;try{m=MENU_T[lang]}catch(e){return}document.querySelectorAll('[data-m]').forEach(e=>{e.innerHTML=m[e.dataset.m]||''});const d=document.getElementById('discoverBtn');if(d)d.textContent=m.discover;const ms=document.getElementById('menuStart');if(ms)ms.textContent=m.explore;}
+
+function setLang(l){lang=l;localStorage.setItem('avk-lang',l);renderUI();menuLang();}
 function msg(m){document.getElementById('msg').textContent=m;}
-function startGame(){S=newState();msg(T[lang].how);renderUI();}
+function startGame(){document.getElementById('menuOverlay').style.display='none';S=newState();msg(T[lang].how);renderUI();}
 function cellXY(c,r){return{x:GX+c*CW+CW/2,y:GY+r*CH+CH/2};}
 function startWave(){S.wave++;S.between=false;S.boss=(S.wave%5===0);
  S.spawnLeft=S.boss?1:6+S.wave*3;S.spawnT=0;
@@ -217,4 +268,5 @@ function renderUI(){const t=T[lang];
   '<button onclick="upgradeAPY()">📈 '+t.up+' • '+(90+S.apy*8)+'</button>';}
 msg(T[lang].how);renderUI();
 setInterval(()=>{step();draw();},1000/60);
+menuLang();
 </script></body></html>
