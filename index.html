@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>AXIL Vault Keeper — #Pocketearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#160b2e;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;overflow-x:hidden}
 h1{font-size:clamp(22px,5vw,40px);color:#ffd23f;text-shadow:3px 3px 0 #7a2d00,0 0 18px #ff8c00;padding:10px 4px 2px;letter-spacing:1px}
@@ -45,6 +46,29 @@ a.credit{color:#7ff3e2;font-weight:bold;text-decoration:none;display:inline-bloc
 @media(max-width:560px){.axilstats{grid-template-columns:1fr}.axilnav .links{display:none}}
 
 #menuOverlay{position:absolute;inset:0;z-index:6;display:flex;align-items:flex-start;justify-content:center;background:rgba(22,11,46,.92);border-radius:10px;padding:14px;overflow:auto}
+
+/* === Typography polish: soft & rounded === */
+body,h1,h2,h3,.axilmenu,.axilhero h2,.axilh3,.axillogo,.axilcard .nm,.tag,.hud,#board,#overlay p,.axilsub,.axilhow,button,a.credit,.sub,#hud,#msg{font-family:'Baloo 2','Nunito',ui-rounded,'SF Pro Rounded',system-ui,sans-serif!important}
+body{line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1{font-weight:800;letter-spacing:.5px;-webkit-text-stroke:0!important;background:linear-gradient(92deg,#ffe95e,#ffd21f 45%,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(255,170,0,.35))}
+h1 span{background:linear-gradient(92deg,#7ff3e2,#2ee6c8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.axillogo{font-weight:800;letter-spacing:1.5px;text-shadow:0 2px 12px rgba(255,210,31,.35)}
+.axilhero h2{font-weight:800;letter-spacing:.2px;line-height:1.18;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.axilhero h2 em{background:linear-gradient(92deg,#7ff3e2,#2ee6c8 60%,#ffd21f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.axilsub,.axilhow,#overlay p{font-family:'Nunito','Baloo 2',ui-rounded,system-ui,sans-serif!important;font-weight:600;line-height:1.7;letter-spacing:.2px}
+.axilsec{letter-spacing:2.5px;font-weight:800;text-shadow:0 2px 10px rgba(255,210,31,.3)}
+.axilh3{font-weight:800;letter-spacing:.3px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.axilstat,.axilcard,#board{border-radius:22px!important;border-width:1.5px!important;box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.axilstat small,.axilcard div small{letter-spacing:1.2px;font-weight:700}
+.axilstat strong,.axilcard .nm{font-weight:800;letter-spacing:.3px;text-shadow:0 2px 12px rgba(46,230,200,.25)}
+.axilbtns button,.axilbtns a,.bar button,#overlay button,button{border-radius:999px!important;font-weight:800;letter-spacing:.4px;box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s ease,box-shadow .15s ease}
+.axilbtns button:hover,.axilbtns a:hover,.bar button:hover,button:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.4)}
+.axilprimary{background:linear-gradient(135deg,#ffe95e,#ffd21f 55%,#ffb347)!important}
+#overlay h2{font-weight:800;letter-spacing:.4px;text-shadow:0 3px 16px rgba(255,170,0,.35)}
+canvas{border-radius:22px!important;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.pill{border-radius:999px!important;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+a.credit{font-weight:700;letter-spacing:.3px}
+.lang button{border-radius:999px!important}
 </style></head><body>
 <h1>🏦 AXIL VAULT KEEPER</h1>
 <div class="sub" id="tagline">Jaga Vault RWA-mu • APY 8–15% • #Pocketearn 🎄</div>
@@ -196,19 +220,19 @@ function draw(){ctx.save();
  // vault
  ctx.fillStyle='rgba(24,8,54,0.88)';rr(18,86,172,392,16);ctx.fill();
  ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;rr(18,86,172,392,16);ctx.stroke();
- ctx.fillStyle='#ffd23f';ctx.font='bold 21px Arial';ctx.textAlign='center';
+ ctx.fillStyle='#ffd23f';ctx.font='bold 21px "Baloo 2",Nunito,sans-serif';ctx.textAlign='center';
  ctx.fillText('AXIL POT',104,116);
- ctx.font='bold 13px Arial';ctx.fillStyle='#7ff3e2';
+ ctx.font='bold 13px "Baloo 2",Nunito,sans-serif';ctx.fillStyle='#7ff3e2';
  ctx.fillText('rcPC • pAlpha',104,136);
  if(img['hero.png'].complete&&img['hero.png'].naturalWidth)
   ctx.drawImage(img['hero.png'],24,150+Math.sin(frame*0.06)*5,160,145);
- ctx.font='30px Arial';ctx.fillText('🏦',104,340);
+ ctx.font='30px "Baloo 2",Nunito,sans-serif';ctx.fillText('🏦',104,340);
  const ratio=Math.max(0,Math.min(1,(S.coll-100)/120));
  ctx.fillStyle='#3a1c5e';ctx.fillRect(34,362,140,18);
  ctx.fillStyle=S.coll<120?'#ff4757':'#2ee66b';ctx.fillRect(34,362,140*ratio,18);
- ctx.fillStyle='#fff';ctx.font='bold 15px Arial';
+ ctx.fillStyle='#fff';ctx.font='bold 15px "Baloo 2",Nunito,sans-serif';
  ctx.fillText(Math.round(S.coll)+'%',104,404);
- ctx.fillStyle='#ffe9a8';ctx.font='bold 12px Arial';
+ ctx.fillStyle='#ffe9a8';ctx.font='bold 12px "Baloo 2",Nunito,sans-serif';
  ctx.fillText('$100M+ AUM',104,430);ctx.fillText('T+0 LIQUIDITY',104,450);
  // grid
  for(let c=0;c<COLS;c++)for(let r=0;r<ROWS;r++){
@@ -219,14 +243,14 @@ function draw(){ctx.save();
   ctx.fillStyle='rgba(24,8,54,0.85)';ctx.beginPath();
   ctx.arc(tw.x,tw.y,38,0,7);ctx.fill();
   ctx.strokeStyle=t.color;ctx.lineWidth=4;ctx.stroke();
-  ctx.font='42px Arial';ctx.fillText(t.icon,tw.x,tw.y+6);
-  ctx.fillStyle='#ffd23f';ctx.font='bold 15px Arial';
+  ctx.font='42px "Baloo 2",Nunito,sans-serif';ctx.fillText(t.icon,tw.x,tw.y+6);
+  ctx.fillStyle='#ffd23f';ctx.font='bold 15px "Baloo 2",Nunito,sans-serif';
   ctx.fillText('★'.repeat(tw.lv),tw.x,tw.y+34);}
  for(const e of S.enemies){
   if(e.boss&&img['boss.png'].complete&&img['boss.png'].naturalWidth){
    const bh=330,bw=bh*img['boss.png'].naturalWidth/img['boss.png'].naturalHeight;
    ctx.drawImage(img['boss.png'],e.x-bw/2,e.y-bh/2+Math.sin(frame*0.08)*6,bw,bh);
-   ctx.fillStyle='#fff';ctx.font='bold 17px Arial';
+   ctx.fillStyle='#fff';ctx.font='bold 17px "Baloo 2",Nunito,sans-serif';
    ctx.fillText('/// LIQUIDATION KING',e.x,58);}
   else{ctx.font=(e.r*1.7)+'px Arial';ctx.fillText(e.icon,e.x,e.y+14);
    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(e.x-28,e.y-e.r-16,56,8);
@@ -241,12 +265,12 @@ function draw(){ctx.save();
   ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,6,6);}
  ctx.globalAlpha=1;
  if(S.freeze>0){ctx.fillStyle='rgba(127,243,226,0.18)';ctx.fillRect(0,0,W,H);
-  ctx.font='bold 34px Arial';ctx.fillStyle='#7ff3e2';ctx.fillText('❄️ T+0 FREEZE ❄️',W/2,64);}
- if(S.between&&!S.over){ctx.font='bold 30px Arial';ctx.fillStyle='#ffd23f';
+  ctx.font='bold 34px "Baloo 2",Nunito,sans-serif';ctx.fillStyle='#7ff3e2';ctx.fillText('❄️ T+0 FREEZE ❄️',W/2,64);}
+ if(S.between&&!S.over){ctx.font='bold 30px "Baloo 2",Nunito,sans-serif';ctx.fillStyle='#ffd23f';
   ctx.fillText(T[lang].wave+' '+(S.wave+1)+' …',W/2+90,64);}
  if(S.over){ctx.fillStyle='rgba(10,0,30,0.72)';ctx.fillRect(0,0,W,H);
-  ctx.font='bold 46px Arial';ctx.fillStyle='#ff4757';ctx.fillText('💥 '+T[lang].over,W/2,H/2-20);
-  ctx.font='bold 28px Arial';ctx.fillStyle='#ffd23f';
+  ctx.font='bold 46px "Baloo 2",Nunito,sans-serif';ctx.fillStyle='#ff4757';ctx.fillText('💥 '+T[lang].over,W/2,H/2-20);
+  ctx.font='bold 28px "Baloo 2",Nunito,sans-serif';ctx.fillStyle='#ffd23f';
   ctx.fillText(T[lang].score+': '+S.score+' • '+T[lang].best+': '+best,W/2,H/2+34);}
  ctx.restore();}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);
